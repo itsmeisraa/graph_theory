@@ -1,13 +1,26 @@
-import networkx as nx
 import matplotlib.pyplot as plt
-import numpy as np
+import networkx as nx
 
 G = nx.DiGraph()
 G.add_nodes_from(["a", "b", "c", "d"])
-G.add_edges_from([
-("b", "a"), ("c", "b"), ("a", "d"), ("b", "c"),
-("d", "c")])
-G_complement = nx.complement(G)
-print(G_complement.edges())
-nx.draw(G_complement, with_labels=True, node_color="pink")
+G.add_edges_from([("b", "a"), ("c", "b"), ("a", "d"), ("b", "c"), ("d", "c")])
+
+G_complement = nx.DiGraph()
+G_complement.add_nodes_from(G.nodes())
+
+# Use standard nested loops to find missing edges
+nodes = list(G.nodes())
+for u in nodes:
+  for v in nodes:
+    # Skip self-loops (a node pointing to itself)
+    if u == v:
+      continue
+
+    # If the edge does NOT exist in G, add it to the complement
+    if not G.has_edge(u, v):
+      G_complement.add_edge(u, v)
+
+print("Complement edges:", list(G_complement.edges()))
+
+nx.draw(G_complement, with_labels=True, node_color="pink", arrows=True)
 plt.show()
