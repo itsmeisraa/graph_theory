@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 fig, (ax1, ax2) = plt.subplots(1,2,figsize=(12,5))
 
 G = nx.Graph()
-G.add_edges_from([(1, 2), (2, 3), (3, 4), (4, 1), (2, 4)])
+G.add_edges_from([(1, 2), (2, 3), (3, 4), (4, 1), (2, 4),(2,2)])
 
 sub_nodes = [1, 2, 4]
 

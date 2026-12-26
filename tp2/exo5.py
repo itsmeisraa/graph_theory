@@ -10,7 +10,6 @@ graph = {
 }
 
 G = nx.DiGraph(graph)
-
 nx.draw(
     G,
     with_labels=True,

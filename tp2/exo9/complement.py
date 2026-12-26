@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import networkx as nx
-
+fig, (ax1, ax2) = plt.subplots(1,2,figsize=(12,5))
 G = nx.DiGraph()
 G.add_nodes_from(["a", "b", "c", "d"])
 G.add_edges_from([("b", "a"), ("c", "b"), ("a", "d"), ("b", "c"), ("d", "c")])
@@ -21,6 +21,7 @@ for u in nodes:
       G_complement.add_edge(u, v)
 
 print("Complement edges:", list(G_complement.edges()))
-
-nx.draw(G_complement, with_labels=True, node_color="pink", arrows=True)
+nx.draw(G,ax = ax1,with_labels=True, node_color="skyblue", 
+        node_size=800, font_size=12, font_weight="bold", edge_color="gray")
+nx.draw(G_complement,ax = ax2, with_labels=True, node_color="pink", arrows=True)
 plt.show()
